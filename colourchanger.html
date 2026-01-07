@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+      #grayA{
+        background-color: gray;
+        cursor: pointer;
+
+      }
+      #white{
+        background-color: white;
+        cursor: pointer;
+      }
+      #blue{
+        background-color: blue;
+        cursor: pointer;
+      }
+      #yellow{
+        background-color: yellow;
+        cursor: pointer;
+      }
+      #purpul{
+        background-color: purple;
+        cursor: pointer;
+      }
+      span{
+        height: 30px;
+      }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/" aria-current="page">Home</a>
+        <a target="_blank" href="https://youtube.com/shorts/wpQkxtaWEBE?si=vU_T4MpZPfDH2iSX">Youtube chanel</a>
+    </nav>
+    <div class="canvas" id="main1" 
+    style="
+    background: #fff;
+    height: 50vh;
+    padding: 50px 50px ;
+    border-radius: 8px;
+    color: #212121;
+    text-decoration:none ;
+    border: 2px solid #212121;"> 
+    <h1>Colour Scheme Swithcher</h1><br>
+    <span class="button" id="grayA">1</span>
+    <span class="button" id="white">2</span>
+    <span class="button" id="blue">3</span>
+    <span class="button" id="yellow">4</span>
+    <span class="button" id="purpul">5</span>
+    <br>
+    <h2>
+        Try cleaning on of the colour above 
+        <br>
+
+        <span>to change the background colour of this page !</span>
+    </h2>
+    </div>
+</body>
+<script>
+let button = document.querySelectorAll('.button');
+
+let body = document.querySelector('body')
+
+button.forEach(function(button){
+  button.addEventListener('click',function(e){
+    console.log(e);
+    console.log(e.target)
+    switch(e.target){
+        case grayA:
+            // e.target.id==='grayA'w  
+            body.style.background="gray"
+            body
+            break;
+        case white:
+            // e.target.id==='white'
+            body.style.background="white"
+            break;
+        case blue:
+            // e.target.id==='blue'
+            body.style.background="blue"
+            break;
+        case yellow:
+            // e.target.id==='yellow'
+            body.style.background="yellow"
+            break;
+        case purpul:
+            // e.target.id==='purpul'
+            body.style.background="purple"
+            break;
+    }
+  })
+});
+</script>
+</html>
