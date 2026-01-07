@@ -23,10 +23,10 @@
         <h1>BMI calculator</h1>
         <form>
              <p><lable>Enter your Height in cm</lable>
-                <input type="number" class="enterH" placeholder="Enter your Height in cm" >
+                <input type="text" class="enterH" placeholder="Enter your Height in cm" >
             </p>
             <p><lable>Enter your weight in kg</lable>
-                <input type="number" class="enterW" placeholder="Enter your weight in kg" >
+                <input type="text" class="enterW" placeholder="Enter your weight in kg" >
             </p>
             <button>Calculte</button>
             <div id="result"></div>
@@ -39,4 +39,22 @@
         </form>
     </div>
 </body>
+<script>
+    let form = document.querySelector('form');
+    form.addEventListener('submit',function(e){
+
+        let weight = parseInt(document.querySelector('.enterH').value)
+        let height = parseInt(document.querySelector('.enterW').value)
+        let result = document.querySelector('#result')
+
+        if(weight==='' || weight<0 || isNaN(weight)){
+            result.innerHTML = "Bhia ye backchodi mat kar cal jaldi se right height dal"
+        } else if(height==='' || height<0 || isNaN(height)){
+            result.innerHTML= "Ha bhai teri backchodi band kar aur jaldi se shi cheej dal"
+        } else{
+            let right = (weight/(height=height)/10000).toFixed(2);
+            result.innerHTML= console.log(right)
+        }
+    })
+</script>
 </html>
