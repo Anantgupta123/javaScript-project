@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Big project</title>
+    <style>
+        body{
+            background-color: rgb(82, 80, 80);
+            color: white;
+            text-align: center;
+            margin-top: 15vh;
+
+        }
+        h1{
+            font-size: 40px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            color: red;
+        }
+        .input{
+            font-size: 35px;
+
+        }
+        .box{
+            width: 5cm;
+            height: 1cm;
+            background-color: rgb(155, 176, 176);
+            border-radius: 15px;
+            border: none;
+            font-size: 30px;
+            color: rgb(231, 60, 17);
+        }
+        #subt{
+            width: 4.5cm;
+            height: 1cm;
+            background-color: black;
+            color: white;
+            font-size: 25px;
+            font-weight: 500;
+            border-radius: 10px;
+        }
+        p{
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div id="main">
+        <h1>Guess the right number</h1>
+        <p>Tr and guess the random number between 1 to 100</p>
+        <p>You have 10 attenm to guessthe right number</p><br>
+
+
+        <form class="form">
+            <lable for="guessFirld1" class="input">Guess the number</lable><br><br>
+            <input type="text" id="guessFirld" class="box"> <br><br>
+            <input type="submit" id="subt" value="Submit guess" class="guessSubmit">
+
+        </form>
+        <div class="resultparas">
+            <p > Preaveous guess :- <span class="guess" id="guesses"> </span></p>
+             <p> Latest guess  :- <span class="lastresult" id="lastresult">10 </span></p>
+        </div>
+    </div>
+</body>
+<script>
+ Math.random()
+ console.log(parseInt(Math.random()*10+1))
+
+
+ const submit = document.getElementById('subt')
+ const UserInput = document.getElementById('guessFirld');
+ const guessSlot = document.getElementById('guesses');
+ const remaning = document.getElementById('lastresult');
+ const lowOrHi = document.getElementById('');
+ const  starOver = document.getElementById('');
+
+ const p = document.createElement('p');
+
+ let prevGuess = []
+ let numGuess = 1;
+ let playgame = true;
+
+ if(playgame){
+    submit.addEventListener('click',function(e){
+        e.preventDefault()
+        let guess = parseInt(UserInput.value)
+        validdateGuest(guess)
+        console.log(guess)
+
+    });
+
+ }
+
+
+ function validdateGuest(guest){
+    if(isNaN(guess)){
+        aler("Please enter only number")
+    } else if(guess<1){
+        alert("please enter grater than or equal to Zero")
+    } else if(guess>100){
+        alert("please enter less than or equal to Hundred ")
+    } else{
+        prevGuess.push()
+        if(numGuess===11){
+            displayGuess(guess)
+            displaMessage('Game Over, Random number was',prevGuess);
+            endGame()
+        } else{
+            displayGuess(guess)
+            checkGuess(guess)
+        }
+    }
+
+ };
+
+ function checkGuess(guess){
+    if(guess===random.number){
+        displayMessage('You are win')
+        endGame()
+    } else if(guess<random.number){
+        displayMessage("number is to low")
+    } else if(guess>random){
+        displayMessage("Number is two heigh")
+    }
+
+ };
+ function displayGuess(guess){
+    UserInput.value=""
+    guessSlot.innerHTML=guess
+    newGuess++;
+    remaning.innerHTML=10-numGuess;
+ };
+ function displayMessage(message){
+    lowOrHi.innerHTML=<h2> message</h2>
+ };
+
+ function endGame(){
+    UserInput.value=''
+    UserInput.setAttribute('disabled','')
+    p.classList.ass('button')
+    p.innerHTML=<h2 id="newGame"> Start new game</h2>
+    starOver.appendChild(p)
+    newGame()
+    playgame= false
+ };
+
+ function newGame(){
+  let newGame =document.querySelector('#newgamw')
+  newGameButton.addEventListener('click',function(e){
+    random.number = parseInt(Math.random()*10+1)
+    prevGuess=[]
+    numGuess=1
+    guessSlot.innerHTML=''
+    remaning.innerHTML=10-numGuess;
+    UserInput.removeAttribute('disabled')
+    starOver.replaceChild(p)
+
+    playgame=true
+
+  })
+ };
+
+
+</script>
+</html>
